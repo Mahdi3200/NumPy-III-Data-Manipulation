@@ -1,0 +1,167 @@
+import numpy as np
+
+# =========================
+# Part 1 – Warm-up
+# =========================
+print("=== Part 1: Warm-up ===")
+
+arr1 = np.arange(1, 21)
+print("1) 1 to 20:", arr1)
+
+odd = np.arange(1, 41, 2)
+print("2) Odd numbers 1 to 40:", odd)
+
+zeros = np.zeros(10)
+print("3) 10 zeros:", zeros)
+
+seven_matrix = np.full((5, 5), 7)
+print("4) 5x5 filled with 7:\n", seven_matrix)
+
+
+# =========================
+# Part 2 – Indexing & Slicing
+# =========================
+print("\n=== Part 2: Indexing & Slicing ===")
+
+arr = np.array([5, 10, 15, 20, 25, 30, 35, 40])
+print("Given arr:", arr)
+
+first3 = arr[:3]
+print("1) First 3 elements:", first3)
+
+last2 = arr[-2:]
+print("2) Last 2 elements:", last2)
+
+slice_2_5 = arr[2:6]
+print("3) Elements index 2 to 5:", slice_2_5)
+
+arr_modified = arr.copy()
+arr_modified[arr_modified > 25] = -1
+print("4) Replace values > 25 with -1:", arr_modified)
+
+
+# =========================
+# Part 3 – Boolean Indexing
+# =========================
+print("\n=== Part 3: Boolean Indexing ===")
+
+numbers = np.arange(1, 31)
+print("Given numbers:", numbers)
+
+gt15 = numbers[numbers > 15]
+print("1) Numbers > 15:", gt15)
+
+div4 = numbers[numbers % 4 == 0]
+print("2) Divisible by 4:", div4)
+
+even_count = np.sum(numbers % 2 == 0)
+print("3) Count even numbers:", even_count)
+
+numbers2 = numbers.copy()
+numbers2[numbers2 % 2 == 1] = 0
+print("4) Replace odd numbers with 0:", numbers2)
+
+
+# =========================
+# Part 4 – Broadcasting
+# =========================
+print("\n=== Part 4: Broadcasting ===")
+
+a = np.arange(1, 10).reshape(3, 3)
+print("1) 3x3 array 1 to 9:\n", a)
+
+a_plus10 = a + 10
+print("2) Add 10 to every element:\n", a_plus10)
+
+a_times2 = a * 2
+print("3) Multiply every element by 2:\n", a_times2)
+
+row = np.array([1, 2, 3])
+result = a - row
+print("4) Subtract [1,2,3] from each row:\n", result)
+
+
+# =========================
+# Part 5 – Useful NumPy Functions
+# =========================
+print("\n=== Part 5: Useful NumPy Functions ===")
+
+data = np.array([3, 7, 10, 15, 20, 25, 30])
+print("Given data:", data)
+
+data_where = np.where(data > 15, 100, data)
+print("1) Replace values > 15 with 100 (np.where):", data_where)
+
+data_clipped = np.clip(data, 5, 20)
+print("2) Clip values between 5 and 20 (np.clip):", data_clipped)
+
+min_val = np.min(data)
+max_val = np.max(data)
+mean_val = np.mean(data)
+print("3) min, max, mean:", min_val, max_val, mean_val)
+
+above_mean_count = np.sum(data > mean_val)
+print("4) Count values above mean:", above_mean_count)
+
+
+# =========================
+# Part 6 – 2D Arrays & Axis
+# =========================
+print("\n=== Part 6: 2D Arrays & Axis ===")
+
+matrix = np.arange(1, 17).reshape(4, 4)
+print("1) Matrix:\n", matrix)
+
+row_sums = np.sum(matrix, axis=1)
+print("2) Sum of each row:", row_sums)
+
+col_sums = np.sum(matrix, axis=0)
+print("3) Sum of each column:", col_sums)
+
+row_means = np.mean(matrix, axis=1)
+print("4) Mean of each row:", row_means)
+
+max_matrix = np.max(matrix)
+print("5) Max value in matrix:", max_matrix)
+
+
+# =========================
+# Part 7 – Mini Data Exercise
+# =========================
+print("\n=== Part 7: Mini Data Exercise ===")
+
+temps = np.array([18, 20, 22, 19, 24, 26, 21])
+print("Given temps:", temps)
+
+avg_temp = np.mean(temps)
+print("1) Average temperature:", avg_temp)
+
+days_above = np.sum(temps > avg_temp)
+print("2) Days above average:", days_above)
+
+temps_new = temps.copy()
+temps_new[temps_new < avg_temp] = avg_temp
+print("3) Replace temps below average with average:", temps_new)
+
+highest = np.max(temps)
+lowest = np.min(temps)
+print("4) Highest and lowest temp:", highest, lowest)
+
+labels = np.where(temps >= 23, "Hot", "Normal")
+print("5) Labels Hot/Normal:", labels)
+
+
+# =========================
+# Bonus (Optional)
+# =========================
+print("\n=== Bonus (Optional) ===")
+
+rand_mat = np.random.randint(1, 51, size=(5, 5))
+print("1) Random 5x5 matrix (1-50):\n", rand_mat)
+
+rand_mat2 = rand_mat.copy()
+rand_mat2[rand_mat2 < 25] = 0
+print("2) Replace values < 25 with 0:\n", rand_mat2)
+
+count_gt40 = np.sum(rand_mat > 40)
+print("3) Count values > 40:", count_gt40)
